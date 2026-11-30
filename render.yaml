@@ -1,0 +1,17 @@
+# Optional Render Blueprint. You can also create the service by hand in the dashboard (see README.md).
+services:
+  - type: web
+    name: brickhill-relay
+    runtime: node
+    plan: free
+    # region: pick the closest one to you in the dashboard (for Argentina, probably Virginia or Ohio)
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: ACCESS_KEY
+        generateValue: true     # Render makes a random key; copy it from the Environment tab
+      - key: DEFAULT_MAP
+        value: normal_house.brk
+      - key: MAX_CLIENTS
+        value: "8"

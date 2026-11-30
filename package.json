@@ -1,0 +1,18 @@
+{
+  "name": "brickhill-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "node-hill behind a WebSocket relay, for Render's free web service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "node-hill": "13.2.0",
+    "ws": "^8.18.0"
+  },
+  "license": "GPL-3.0"
+}
