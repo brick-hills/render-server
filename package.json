@@ -5,7 +5,8 @@
   "description": "node-hill behind a WebSocket relay, for Render's free web service",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "postinstall": "node patch-node-hill.js"
   },
   "engines": {
     "node": ">=18"
