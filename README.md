@@ -40,3 +40,8 @@ Only one map runs at a time. A different map can be started only when nobody is 
 - Local files are lost on every restart (nothing is saved). The maps live in the repo.
 - Wrong access keys: 10 failures in 10 minutes from one address blocks it for the rest of that window.
 - This code and node-hill are GPL-3.0.
+
+
+## Admin commands
+node-hill's local mode makes every player an admin. `patch-node-hill.js` (runs on npm install) turns that off.
+For private testing only, set the environment variable `NH_ADMIN_ALL=1` on Render to bring it back.

@@ -6,6 +6,7 @@
 //    We allow a face id like "tex:bhface": the server sends the texture name "bhface" directly, and the
 //    client loads cache\bhface.png (the portable launchers copy that file there).
 //
+// 4) (see above) admin lockdown.
 // Safe to run many times, and upgrades earlier versions. Local use: node patch-node-hill.js <node_modules\node-hill>
 const fs = require('fs')
 const path = require('path')
@@ -39,6 +40,27 @@ patch(p('class', 'AssetDownloader.js'), 'AssetDownloader', '/* patch v3 */', (s)
   const rx = /(getAssetData\(assetId\) \{[\s\S]*?)if \(!assetId\)/
   if (!rx.test(s)) return null
   return s.replace(rx, (m, a) => a + 'if (!assetId || (typeof assetId === "string" && assetId.startsWith("tex:"))) /* patch v3 */')
+})
+
+
+// 3) In local mode node-hill makes EVERY player an admin (Cheats commands). Nobody is admin unless the server
+//    sets the environment variable NH_ADMIN_ALL=1 (for private testing only).
+function findFile(dir, name, needle) {
+  let entries
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }) } catch (e) { return null }
+  for (const e of entries) {
+    const full = path.join(dir, e.name)
+    if (e.isDirectory()) { if (e.name === 'node_modules') continue; const r = findFile(full, name, needle); if (r) return r }
+    else if (e.name === name) { try { if (fs.readFileSync(full, 'utf8').includes(needle)) return full } catch (x) {} }
+  }
+  return null
+}
+const adminFile = findFile(base, 'admin.js', 'cheatsAdmin.owners.add(p.userId)')
+if (!adminFile) { console.error('[patch] admin.js: file not found (node-hill version changed?)'); failed = true }
+else patch(adminFile, 'admin.js', '/* patch v4 */', (s) => {
+  const rx = /Game\.on\("playerJoin", \(p\) => Game\.cheatsAdmin\.owners\.add\(p\.userId\)\);/
+  if (!rx.test(s)) return null
+  return s.replace(rx, () => 'if (process.env.NH_ADMIN_ALL === "1") Game.on("playerJoin", (p) => Game.cheatsAdmin.owners.add(p.userId)); /* patch v4 */')
 })
 
 process.exit(failed ? 1 : 0)

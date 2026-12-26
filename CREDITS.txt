@@ -1,0 +1,24 @@
+UNOFFICIAL FAN PROJECT
+This project is not affiliated with, endorsed by, or approved by Brick Hill or its rights holders.
+It is a hobby server and client that can load Brick Hill-style .brk maps.
+(Replace "this project" with your own project name once you choose one.)
+
+Thanks
+  Brick Hill was created by Alex Dunn (spacebuilder) and Luke Dunn (Brick-Luke).
+  (Only keep this line if you are comfortable with its wording; do not imply their approval.)
+
+Software
+  MBrickPlayer, client       Malte0621 and contributors      GPL-3.0
+                              https://github.com/Malte0621/MBrickPlayer
+  node-hill, game server     https://gitlab.com/brickhill/open-source/node-hill
+                              >>> TODO: copy the exact copyright line and license name from
+                              >>> node_modules\node-hill\package.json and its LICENSE file. (The
+                              >>> "author: You / license: ISC" lines belong to your own wrapper project, not to node-hill.)
+  This project's own changes to those programs (WebSocket tunnel, Android build, launcher scripts) are provided
+  under the same licenses. Source code for everything in this package is included or linked above.
+  Full GPL text: licenses\GPL-3.0.txt
+
+Maps
+  Map, Test, Test2, Lag Test Arena (Saul): Brick-Stacker-OpenGL, MIT license (licenses\MIT-Brick-Stacker.txt)
+  normal_house, house_n_stuff: made by the project owner with BrickBuilder.
+  All other maps are empty baseplates.
