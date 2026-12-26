@@ -1,0 +1,6 @@
+The maps Map.brk, Test.brk, Test2.brk and Lag Test Arena.brk (originally Saul.brk) come from the
+Brick-Stacker-OpenGL repository (https://github.com/Running-With-Bricks/Brick-Stacker-OpenGL), which is
+released under the MIT license.
+
+>>> TODO BEFORE SHARING: replace this file's contents with the exact text of that repository's LICENSE file
+>>> (it contains the copyright line the MIT license requires you to keep).
